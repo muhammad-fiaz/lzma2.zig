@@ -12,9 +12,8 @@
 <a href="https://github.com/muhammad-fiaz/lzma2.zig/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/lzma2.zig/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/lzma2.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/lzma2.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/lzma2.zig/"><img src="https://hits.sh/muhammad-fiaz/lzma2.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>Native Zig LZMA2 and LZMA compression library.</em></p>
 
@@ -119,10 +118,10 @@
 
 | Platform | x86_64 (64-bit) | aarch64 (ARM64) | x86 (32-bit) | arm / thumb | riscv32 | freestanding |
 |----------|:---------------:|:---------------:|:------------:|:-----------:|:-------:|:------------:|
-| **Linux** | Yes | Yes | Yes | Yes | Yes | — |
-| **Windows** | Yes | Yes | Yes | — | — | — |
-| **macOS** | Yes | Yes (Apple Silicon) | — | — | — | — |
-| **Freestanding** | — | — | Yes | — | — | Yes |
+| **Linux** | Yes | Yes | Yes | Yes | Yes | - |
+| **Windows** | Yes | Yes | Yes | - | - | - |
+| **macOS** | Yes | Yes (Apple Silicon) | - | - | - | - |
+| **Freestanding** | - | - | Yes | - | - | Yes |
 
 ### Cross-Compilation
 
@@ -172,10 +171,10 @@ zig fetch --save git+https://github.com/muhammad-fiaz/lzma2.zig.git
 
 ```zig
 .dependencies = .{
-    .lzma2 = .{
-        .url = "https://github.com/muhammad-fiaz/lzma2.zig/archive/refs/tags/0.0.1.tar.gz",
-        .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
-    },
+ .lzma2 = .{
+ .url = "https://github.com/muhammad-fiaz/lzma2.zig/archive/refs/tags/0.0.1.tar.gz",
+ .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
+ },
 },
 ```
 
@@ -191,9 +190,9 @@ To use a local checkout from another project:
 
 ```zig
 .dependencies = .{
-    .lzma2 = .{
-        .path = "../lzma2.zig",
-    },
+ .lzma2 = .{
+ .path = "../lzma2.zig",
+ },
 },
 ```
 
@@ -201,8 +200,8 @@ To use a local checkout from another project:
 
 ```zig
 const lzma2_dep = b.dependency("lzma2", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("lzma2", lzma2_dep.module("lzma2"));
 exe.root_module.addImport("lzma", lzma2_dep.module("lzma"));
@@ -219,20 +218,20 @@ const std = @import("std");
 const lzma2 = @import("lzma2");
 
 pub fn main() !void {
-    const allocator = std.heap.page_allocator;
-    const message = "Native LZMA2 compression in pure Zig 0.17.0! High-ratio dictionary encoding.";
+ const allocator = std.heap.page_allocator;
+ const message = "Native LZMA2 compression in pure Zig 0.17.0! High-ratio dictionary encoding.";
 
-    // 1. Compress with default options (level 6, 8 MiB dictionary)
-    const compressed = try lzma2.compress(allocator, message, .{});
-    defer allocator.free(compressed);
+ // 1. Compress with default options (level 6, 8 MiB dictionary)
+ const compressed = try lzma2.compress(allocator, message, .{});
+ defer allocator.free(compressed);
 
-    // 2. Decompress
-    const decompressed = try lzma2.decompress(allocator, compressed, .{});
-    defer allocator.free(decompressed);
+ // 2. Decompress
+ const decompressed = try lzma2.decompress(allocator, compressed, .{});
+ defer allocator.free(decompressed);
 
-    std.debug.print("Original:     {s}\n", .{message});
-    std.debug.print("Compressed:   {d} bytes\n", .{compressed.len});
-    std.debug.print("Decompressed: {s}\n", .{decompressed});
+ std.debug.print("Original: {s}\n", .{message});
+ std.debug.print("Compressed: {d} bytes\n", .{compressed.len});
+ std.debug.print("Decompressed: {s}\n", .{decompressed});
 }
 ```
 
@@ -306,12 +305,12 @@ Configure compression presets (levels 0 through 9) or customize dictionary param
 ```zig
 // Preset levels: 0 (store mode) to 9 (maximum compression)
 const opts = lzma2.CompressOptions{
-    .level = 9,                     // Preset 9 (64 MiB dictionary)
-    .dict_size = 32 * 1024 * 1024,  // Override dictionary to 32 MiB
-    .lc = 3,                        // Literal context bits (0..8)
-    .lp = 0,                        // Literal position bits (0..4)
-    .pb = 2,                        // Position bits (0..4)
-    .mode = .normal,                // 1-step lookahead match finder
+ .level = 9, // Preset 9 (64 MiB dictionary)
+ .dict_size = 32 * 1024 * 1024, // Override dictionary to 32 MiB
+ .lc = 3, // Literal context bits (0..8)
+ .lp = 0, // Literal position bits (0..4)
+ .pb = 2, // Position bits (0..4)
+ .mode = .normal, // 1-step lookahead match finder
 };
 const compressed = try lzma2.compress(allocator, message, opts);
 defer allocator.free(compressed);
@@ -323,17 +322,17 @@ Handle corrupted input and defend against decompression bomb attacks:
 
 ```zig
 const result = lzma2.decompress(allocator, hostile_payload, .{
-    .max_output_size = 10 * 1024 * 1024, // 10 MiB threshold
-    .dict_size_limit = 32 * 1024 * 1024, // 32 MiB dictionary cap
+ .max_output_size = 10 * 1024 * 1024, // 10 MiB threshold
+ .dict_size_limit = 32 * 1024 * 1024, // 32 MiB dictionary cap
 });
 
 if (result) |decompressed| {
-    defer allocator.free(decompressed);
+ defer allocator.free(decompressed);
 } else |err| switch (err) {
-    error.ExceededSizeLimit => std.debug.print("Payload exceeded 10 MiB limit\n", .{}),
-    error.InvalidControlByte => std.debug.print("Malformed LZMA2 chunk header\n", .{}),
-    error.CorruptData => std.debug.print("Corrupted range-coded bitstream\n", .{}),
-    else => std.debug.print("Decompression failed: {}\n", .{err}),
+ error.ExceededSizeLimit => std.debug.print("Payload exceeded 10 MiB limit\n", .{}),
+ error.InvalidControlByte => std.debug.print("Malformed LZMA2 chunk header\n", .{}),
+ error.CorruptData => std.debug.print("Corrupted range-coded bitstream\n", .{}),
+ else => std.debug.print("Decompression failed: {}\n", .{err}),
 }
 ```
 
@@ -351,7 +350,7 @@ The `examples/` directory contains complete, runnable Zig 0.17.0 programs:
 | `reusable_context` | [`examples/reusable_context.zig`](examples/reusable_context.zig) | Context reuse, reader/writer streaming, and chunked writers |
 | `error_handling` | [`examples/error_handling.zig`](examples/error_handling.zig) | Corrupt headers, zip-bomb size limits, buffer overflows |
 | `lzma_compression` | [`examples/lzma_compression.zig`](examples/lzma_compression.zig) | Full `.lzma` container, raw streams with/without EOS, and pipeline streaming |
-| `compression_levels` | [`examples/compression_levels.zig`](examples/compression_levels.zig) | Validation of compression presets (levels 0–9) across LZMA and LZMA2 |
+| `compression_levels` | [`examples/compression_levels.zig`](examples/compression_levels.zig) | Validation of compression presets (levels 0-9) across LZMA and LZMA2 |
 
 Run any example:
 ```bash
@@ -400,12 +399,11 @@ zig build -Dtarget=x86-freestanding
 | **Dictionary Memory Bounds** | `DecompressOptions.dict_size_limit` restricts peak allocation before dictionary is created |
 | **Zero-Allocation Execution** | `compressInto` / `decompressInto` operate on caller buffers with no heap use; `error.OutputTooSmall` on overflow |
 | **Bitstream Integrity** | Chunk control byte validation, range-coded bitstream integrity, and property byte range enforcement |
-| **Preset Scaling (0–9)** | Dictionaries from 4 KiB (preset 0) to 64 MiB (preset 9); stateful context reuse via `.reset()` |
+| **Preset Scaling (0-9)** | Dictionaries from 4 KiB (preset 0) to 64 MiB (preset 9); stateful context reuse via `.reset()` |
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting guidelines and full resource-exhaustion guidance.
 
 ---
-
 
 ## Format & Compatibility Overview
 
@@ -494,3 +492,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for code style guidelines and testing req
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
